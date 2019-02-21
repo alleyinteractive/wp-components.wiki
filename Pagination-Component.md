@@ -1,9 +1,9 @@
 The `Pagination` component is a generic component. It is primarily a wrapper for WordPress' core function `paginate_links()` (although can be used outside the context of a WP_Query). `Pagination` components contain any number of children `Pagination_Item` components.
 
 ## Usage
-To use a `Pagination` component you should intialize the compopnent, define the `base_url` config value, and set the query. The component will automatically generate children `Pagination_Item` components that correspond to each link.
+To use a `Pagination` component you should initialise the component, define the `base_url` config value, and set the query. The component will automatically generate children `Pagination_Item` components that correspond to each link.
 
-You can modify the children components to modify the pagination itself (ex. inserting additional controls, or removing superflous ones (like `...` results).
+You can modify the children components to modify the pagination itself (ex. inserting additional controls, or removing superfluous ones (like `...` results).
 ```
 ( new \WP_Components\Pagination() )
 	->set_config( 'url_params_to_remove', [ 'path', 'context' ] )
