@@ -5,5 +5,7 @@ For invalid components, `-invalid` will be appended to the name to indicate that
 There are three helpers available,
 
 `set_invalid()` - Set the `is_valid` flag to false.
+
 `set_valid()` - Set the `is_valid` flag to true.
+
 `has_error( $error_message )` - Set the `is_valid` flag to false and log the $error_message.
