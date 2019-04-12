@@ -1,0 +1,1 @@
+Component for integrating Google Tag Manager. The only necessary config for this integration is your GTM container ID. We recommend you store your GTM container ID as a custom site option on a WordPress settings page.
