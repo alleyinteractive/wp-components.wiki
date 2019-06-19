@@ -1,6 +1,6 @@
 Using the `callable` method, you can easily create a fork during a method chain. This means you can conditionally execute code _when_ you need it, rather than before the return statement begins.
 
-### To date we've done this,
+For example, consider an component where you want to set the theme conditionally. You may do something like this,
 ```
 $hero_theme = 'default';
 switch ( $this->post->post_type ) {
@@ -26,14 +26,14 @@ return [
 	 * This has 2 themes, jumbo and overlay.
 	 */
 	( new \WP_Components\Hero() )
-		->set_theme( $hero_theme ) // Where the hell did this come from? I've already forgotten it was so long ago since I saw it.
+		->set_theme( $hero_theme ) // Where did this come from? I've already forgotten it was so long ago since I saw it.
 		->get_config( 'theme_name' ),
 
 	// More components.
 ];
 ```
 
-### Now we can do this,
+Instead, you can use the `callable` method to pass a closure which has access to the current component, and can inherit variables from the parent scope with `use`.
 ```
 // While inside the return array.
 return [
@@ -69,5 +69,3 @@ return [
 	// More components.
 ];
 ```
-
-We've given ourselves a fork in the chain to whatever we'd like. The component we're chaining is in the anonymous function, so as long as we return we're good. We can still access the class with $this.
