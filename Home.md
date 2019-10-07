@@ -1,3 +1,3 @@
-Welcome to the wp-components wiki!
+WP Components is a robust collection of opinionated components to make developing your site quick and easy.
 
-This wiki is still very new. More docs will be coming soon.
+Documentation on this plugin is still in early development.
