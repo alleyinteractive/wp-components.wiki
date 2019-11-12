@@ -16,7 +16,7 @@ This component represents any image uploaded to the WP media library, including 
 #### Using the component
 Creating a new image component consists primarily of supplying the component with either a Post ID or an Attachemnt ID in combination with an optional string representing an image size and an optional boolean determining if `<img>` or `<picture>` attributes should be constructed. For example:
 ```php
-( new Image() )->configure( $featured_image_id, 'large-feature' );
+( new Image() )->configure( $attachment_or_post_id, 'large-feature' );
 ```
 Below is more detailed documentation on the methods available:
 * `configure` - Provide a Post ID or Attachment ID. Optionally provide an image size and a boolean for whether or not to render a `<picture>`. If no image size is provided, WordPress's default `full` image size will be used.
