@@ -14,23 +14,23 @@ This component represents any image uploaded to the WP media library, including 
 * Handling of [intrinsic ratio sizing](https://alistapart.com/d/creating-intrinsic-ratios-for-video/example2.html) using CSS.
 
 #### Using the component
-Creating a new image component consists primarily of supplying the component with either a Post ID or an Attachemnt ID in combination with a string representing an image size configuration. For example:
+Creating a new image component consists primarily of supplying the component with either a Post ID or an Attachemnt ID in combination with an optional string representing an image size and an optional boolean determining if `<img>` or `<picture>` attributes should be constructed. For example:
 ```php
-( new Image() )
-    ->set_attachment_id( $featured_image_id )
-    ->size( 'large-feature' );
+( new Image() )->configure( $featured_image_id, 'large-feature' );
 ```
 Below is more detailed documentation on the methods available:
+* `configure` - Provide a Post ID or Attachment ID. Optionally provide an image size and a boolean for whether or not to render a `<picture>`. If no image size is provided, WordPress's default `full` image size will be used.
 * `set_post_id` - Provide a Post ID. The thumbnail of that post will be used to create the image. You must use either this method or `set_attachment_id` for the Image component to function properly.
 * `set_attachment_id` - Provide an Attachment ID. You must use either this method or `set_post_id` for the Image component to function properly.
 * `set_config_for_size` - Provide an image size to use for creating the `srcset` attribute or `<source>` tags.
 * `set_url` - Set a new URL for the image
-* `disable_lazyload` - Disable lazy loading for this image.
+* `lazyload` - Shortcut for configuring the `lazyload` config property. Pass a boolean to turn on or off.
 * `aspect_ratio` - Set aspect ratio for use with CSS intrinsic ratio sizing. Pass `false` to this function to disable CSS sizing entirely.
 
-In addition, there are two static methods for configuring image sizes which must be used to allow `set_config_for_size` to work:
-* `register_sizes` - Register image sizes and corresponding configurations (see configuration docs below)
+In addition, there are three static methods for configuring the Image class functionality:
+* `register_sizes` - Register image sizes and corresponding configurations (see configuration docs below). The class itself will provide configurations for WordPress's default image sizes: `thumbnail`, `medium`, and `large`.
 * `register_breakpoints` - Register breakpoints for use in media attributes (see configuration docs below)
+* `register_fallback_image` - Provide an ID corresponding to an Attachment to be used as a global fallback in case an image or attachment is missing or a provided image size is not configured.
 
 ## Configuration
 Some configuration is required to use the image component. You need to declare at least one image size and configure its corresponding transforms and descriptor using the `register_sizes` method of the `Image` class. Example:
