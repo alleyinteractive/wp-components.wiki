@@ -2,6 +2,7 @@ WP Component Concepts
 =================
 1. [Method Chaining](Method-Chaining)
 1. [Valid/Invalidating components](Valid-Invalid-Flag)
+1. [Themes](Themes)
 1. [Tips and Tricks](Tips-and-Tricks-for-Writing-Components)
 
 Core Components
